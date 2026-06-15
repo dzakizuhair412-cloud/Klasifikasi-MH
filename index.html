@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bio Classify</title><link rel="stylesheet" href="style.css">
+
+</head>
+<body><!-- MENU AWAL -->
+<div id="menu">
+
+    <h1>🧬 BIO CLASSIFY</h1>
+
+    <p class="subtitle">
+        Klasifikasikan hewan ke kelompok yang tepat!
+    </p>
+
+    <button class="menu-btn" onclick="startGame('vertebrata')">
+        🦴 Mode Vertebrata
+    </button>
+
+    <button class="menu-btn" onclick="startGame('avertebrata')">
+        🐙 Mode Avertebrata
+    </button>
+
+</div>
+
+
+<!-- HALAMAN GAME -->
+<div id="game" class="hidden">
+
+    <div class="top-bar">
+
+        <div>
+            Skor:
+            <span id="score">0</span>
+        </div>
+
+        <div id="progress">
+            1/5
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div id="animal-name">
+            Hiu
+        </div>
+
+    </div>
+
+
+    <div id="options">
+
+        <!-- Tombol kategori dibuat otomatis oleh script.js -->
+
+    </div>
+
+</div>
+
+
+<!-- Script -->
+<script src="questions.js"></script>
+<script src="script.js"></script>
+
+</body>
+          </html>

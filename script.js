@@ -3,7 +3,7 @@ let currentIndex = 0;
 let score = 0;
 let currentMode = "";
 
-// Acak array
+// Acak soal
 function shuffle(array) {
 return [...array].sort(() => Math.random() - 0.5);
 }
@@ -93,12 +93,40 @@ function checkAnswer(selectedCategory) {
 
 const q = currentQuestions[currentIndex];
 
+const buttons = document.querySelectorAll(".option-btn");
+
+buttons.forEach(btn => {
+
+    btn.disabled = true;
+
+    // Jawaban benar diberi warna hijau
+    if (btn.textContent === q.answer) {
+        btn.classList.add("correct");
+    }
+
+    // Jika salah, tombol yang dipilih jadi merah
+    if (
+        btn.textContent === selectedCategory &&
+        selectedCategory !== q.answer
+    ) {
+        btn.classList.add("wrong");
+    }
+
+});
+
+// Tambah skor jika benar
 if (selectedCategory === q.answer) {
     score += 10;
+    document.getElementById("score").textContent = score;
 }
 
-currentIndex++;
+// Tunggu sebentar lalu lanjut
+setTimeout(() => {
 
-loadQuestion();
+    currentIndex++;
+
+    loadQuestion();
+
+}, 800);
 
 }
